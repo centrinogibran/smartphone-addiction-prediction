@@ -1,0 +1,743 @@
+{
+  "project": {
+    "title": "Smartphone Usage & Addiction Prediction",
+    "course": "Data Analysis Practicum (IS388)",
+    "dataset_name": "Smartphone Usage and Addiction Prediction",
+    "dataset_source": "https://www.kaggle.com/datasets/jayjoshi37/smartphone-usage-and-addiction-prediction",
+    "dataset_file": "Smartphone_Usage_And_Addiction_Analysis_7500_Rows.csv",
+    "trained_at_utc": "2026-12-03T14:29:40+00:00",
+    "random_state": 42,
+    "test_size": 0.2,
+    "cv_folds": 5
+  },
+  "dataset": {
+    "rows": 7500,
+    "columns": 16,
+    "feature_count": 12,
+    "numeric_count": 9,
+    "categorical_count": 3,
+    "missing_cells": 819,
+    "duplicate_rows": 0,
+    "target_counts": {
+      "0": 2192,
+      "1": 5308
+    },
+    "id_columns": [
+      "transaction_id",
+      "user_id"
+    ],
+    "excluded_columns": [
+      "addiction_level"
+    ],
+    "target_column": "addicted_label",
+    "target_labels": {
+      "0": "Not addicted",
+      "1": "Addicted"
+    },
+    "target_shares_pct": {
+      "0": 29.23,
+      "1": 70.77
+    },
+    "numeric_features": [
+      "age",
+      "daily_screen_time_hours",
+      "social_media_hours",
+      "gaming_hours",
+      "work_study_hours",
+      "sleep_hours",
+      "notifications_per_day",
+      "app_opens_per_day",
+      "weekend_screen_time"
+    ],
+    "categorical_features": [
+      "gender",
+      "stress_level",
+      "academic_work_impact"
+    ],
+    "feature_labels": {
+      "age": "Age",
+      "gender": "Gender",
+      "daily_screen_time_hours": "Daily screen time",
+      "social_media_hours": "Social media use",
+      "gaming_hours": "Gaming",
+      "work_study_hours": "Work / study",
+      "sleep_hours": "Sleep",
+      "notifications_per_day": "Notifications per day",
+      "app_opens_per_day": "App opens per day",
+      "weekend_screen_time": "Weekend screen time",
+      "stress_level": "Stress level",
+      "academic_work_impact": "Academic / work impact"
+    }
+  },
+  "split": {
+    "train_rows": 6000,
+    "test_rows": 1500,
+    "train_target_counts": {
+      "0": 1754,
+      "1": 4246
+    },
+    "test_target_counts": {
+      "0": 438,
+      "1": 1062
+    }
+  },
+  "best_model": {
+    "key": "random_forest_tuned",
+    "name": "Random Forest (Tuned)",
+    "selection_rule": "Highest mean of 5-fold CV F1 and 5-fold CV ROC-AUC (0.5 * CV F1 + 0.5 * CV ROC-AUC). The test set was not used for model selection.",
+    "selection_score": 0.9706627404882765,
+    "cv_f1_mean": 0.9526326559997843,
+    "cv_f1_std": 0.00535406028430605,
+    "cv_roc_auc_mean": 0.9886928249767687,
+    "cv_roc_auc_std": 0.002074944505712919,
+    "train_metrics": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0
+    },
+    "test_metrics": {
+      "accuracy": 0.942,
+      "precision": 0.9929221435793731,
+      "recall": 0.9246704331450094,
+      "f1": 0.9575816674792784,
+      "roc_auc": 0.9887080893291713
+    },
+    "fit_status": "Good fit",
+    "fit_explanation": "Training F1 (1.000) and test F1 (0.958) differ by only 0.042; the ROC-AUC gap is 0.011, and 5-fold CV F1 is 0.953 +/- 0.005. Performance is stable across unseen data.",
+    "train_test_f1_gap": 0.04241833252072158,
+    "train_test_auc_gap": 0.011291910670828686,
+    "best_params": {
+      "classifier__max_depth": null,
+      "classifier__max_features": "sqrt",
+      "classifier__min_samples_leaf": 1,
+      "classifier__n_estimators": 300
+    },
+    "confusion_matrix": [
+      [
+        431,
+        7
+      ],
+      [
+        80,
+        982
+      ]
+    ],
+    "classification_report": {
+      "Not addicted": {
+        "precision": 0.8434442270058709,
+        "recall": 0.9840182648401826,
+        "f1-score": 0.9083245521601686,
+        "support": 438.0
+      },
+      "Addicted": {
+        "precision": 0.9929221435793731,
+        "recall": 0.9246704331450094,
+        "f1-score": 0.9575816674792784,
+        "support": 1062.0
+      },
+      "accuracy": 0.942,
+      "macro avg": {
+        "precision": 0.918183185292622,
+        "recall": 0.954344348992596,
+        "f1-score": 0.9329531098197235,
+        "support": 1500.0
+      },
+      "weighted avg": {
+        "precision": 0.9492745919399104,
+        "recall": 0.942,
+        "f1-score": 0.9431985898060984,
+        "support": 1500.0
+      }
+    }
+  },
+  "reference_values": {
+    "age": 27.0,
+    "daily_screen_time_hours": 7.52,
+    "social_media_hours": 3.25,
+    "gaming_hours": 2.04,
+    "work_study_hours": 3.24,
+    "sleep_hours": 6.74,
+    "notifications_per_day": 134.0,
+    "app_opens_per_day": 97.0,
+    "weekend_screen_time": 9.274999999999999,
+    "gender": "Male",
+    "stress_level": "High",
+    "academic_work_impact": "No"
+  },
+  "eda": {
+    "rows": 7500,
+    "columns": 16,
+    "feature_count": 12,
+    "target_counts": {
+      "0": 2192,
+      "1": 5308
+    },
+    "target_shares_pct": {
+      "0": 29.23,
+      "1": 70.77
+    },
+    "missing": {
+      "transaction_id": 0,
+      "user_id": 0,
+      "age": 0,
+      "gender": 0,
+      "daily_screen_time_hours": 0,
+      "social_media_hours": 0,
+      "gaming_hours": 0,
+      "work_study_hours": 0,
+      "sleep_hours": 0,
+      "notifications_per_day": 0,
+      "app_opens_per_day": 0,
+      "weekend_screen_time": 0,
+      "stress_level": 0,
+      "academic_work_impact": 0,
+      "addiction_level": 819,
+      "addicted_label": 0
+    },
+    "duplicate_rows": 0,
+    "numeric_describe": {
+      "age": {
+        "count": 7500.0,
+        "mean": 26.569,
+        "std": 5.197,
+        "min": 18.0,
+        "25%": 22.0,
+        "50%": 27.0,
+        "75%": 31.0,
+        "max": 35.0
+      },
+      "daily_screen_time_hours": {
+        "count": 7500.0,
+        "mean": 7.5,
+        "std": 2.609,
+        "min": 3.0,
+        "25%": 5.22,
+        "50%": 7.525,
+        "75%": 9.81,
+        "max": 12.0
+      },
+      "social_media_hours": {
+        "count": 7500.0,
+        "mean": 3.273,
+        "std": 1.585,
+        "min": 0.5,
+        "25%": 1.91,
+        "50%": 3.27,
+        "75%": 4.63,
+        "max": 6.0
+      },
+      "gaming_hours": {
+        "count": 7500.0,
+        "mean": 2.014,
+        "std": 1.146,
+        "min": 0.0,
+        "25%": 1.02,
+        "50%": 2.04,
+        "75%": 2.99,
+        "max": 4.0
+      },
+      "work_study_hours": {
+        "count": 7500.0,
+        "mean": 3.242,
+        "std": 1.601,
+        "min": 0.5,
+        "25%": 1.85,
+        "50%": 3.23,
+        "75%": 4.64,
+        "max": 6.0
+      },
+      "sleep_hours": {
+        "count": 7500.0,
+        "mean": 6.738,
+        "std": 1.284,
+        "min": 4.5,
+        "25%": 5.63,
+        "50%": 6.72,
+        "75%": 7.84,
+        "max": 9.0
+      },
+      "notifications_per_day": {
+        "count": 7500.0,
+        "mean": 134.257,
+        "std": 66.587,
+        "min": 20.0,
+        "25%": 76.0,
+        "50%": 134.0,
+        "75%": 191.0,
+        "max": 250.0
+      },
+      "app_opens_per_day": {
+        "count": 7500.0,
+        "mean": 97.832,
+        "std": 48.423,
+        "min": 15.0,
+        "25%": 55.0,
+        "50%": 98.0,
+        "75%": 140.0,
+        "max": 180.0
+      },
+      "weekend_screen_time": {
+        "count": 7500.0,
+        "mean": 9.244,
+        "std": 2.718,
+        "min": 3.58,
+        "25%": 6.96,
+        "50%": 9.26,
+        "75%": 11.54,
+        "max": 14.88
+      }
+    },
+    "categorical": {
+      "gender": {
+        "counts": {
+          "Male": 2553,
+          "Other": 2486,
+          "Female": 2461
+        },
+        "shares": {
+          "Male": 34.04,
+          "Other": 33.15,
+          "Female": 32.81
+        }
+      },
+      "stress_level": {
+        "counts": {
+          "High": 2560,
+          "Low": 2503,
+          "Medium": 2437
+        },
+        "shares": {
+          "High": 34.13,
+          "Low": 33.37,
+          "Medium": 32.49
+        }
+      },
+      "academic_work_impact": {
+        "counts": {
+          "No": 3753,
+          "Yes": 3747
+        },
+        "shares": {
+          "No": 50.04,
+          "Yes": 49.96
+        }
+      }
+    },
+    "correlations_with_target": {
+      "daily_screen_time_hours": 0.5771,
+      "weekend_screen_time": 0.5554,
+      "social_media_hours": 0.4142,
+      "sleep_hours": 0.0355,
+      "app_opens_per_day": 0.011,
+      "gaming_hours": 0.0085,
+      "age": 0.0042,
+      "work_study_hours": 0.0011,
+      "notifications_per_day": -0.0007
+    },
+    "group_means_by_target": {
+      "age": {
+        "0": 26.535,
+        "1": 26.583
+      },
+      "daily_screen_time_hours": {
+        "0": 5.157,
+        "1": 8.468
+      },
+      "social_media_hours": {
+        "0": 2.252,
+        "1": 3.695
+      },
+      "gaming_hours": {
+        "0": 1.999,
+        "1": 2.02
+      },
+      "work_study_hours": {
+        "0": 3.24,
+        "1": 3.244
+      },
+      "sleep_hours": {
+        "0": 6.667,
+        "1": 6.767
+      },
+      "notifications_per_day": {
+        "0": 134.326,
+        "1": 134.229
+      },
+      "app_opens_per_day": {
+        "0": 97.0,
+        "1": 98.176
+      },
+      "weekend_screen_time": {
+        "0": 6.895,
+        "1": 10.214
+      }
+    },
+    "leakage_check": {
+      "column": "addiction_level",
+      "reason": "addiction_level is a direct ordinal encoding of addicted_label (None/Mild -> 0, Moderate/Severe -> 1) and has 819 missing values. It is excluded from the predictors to prevent target leakage.",
+      "crosstab": {
+        "Mild": {
+          "0": 1373,
+          "1": 0
+        },
+        "Missing": {
+          "0": 819,
+          "1": 0
+        },
+        "Moderate": {
+          "0": 0,
+          "1": 2874
+        },
+        "Severe": {
+          "0": 0,
+          "1": 2434
+        }
+      }
+    }
+  },
+  "feature_importance": [
+    {
+      "feature": "daily_screen_time_hours",
+      "permutation_mean": 0.16814503325914817,
+      "permutation_std": 0.008394484711272103,
+      "label": "Daily screen time",
+      "model_importance": 0.32399196534262675,
+      "model_importance_pct": 32.4
+    },
+    {
+      "feature": "social_media_hours",
+      "permutation_mean": 0.1501629722450115,
+      "permutation_std": 0.0032862648428855245,
+      "label": "Social media use",
+      "model_importance": 0.3503855565143376,
+      "model_importance_pct": 35.04
+    },
+    {
+      "feature": "gender",
+      "permutation_mean": 0.0023100281089308396,
+      "permutation_std": 0.0006950286696628874,
+      "label": "Gender",
+      "model_importance": 0.006192137823443199,
+      "model_importance_pct": 0.62
+    },
+    {
+      "feature": "weekend_screen_time",
+      "permutation_mean": 0.001774918327094943,
+      "permutation_std": 0.0031496316852823365,
+      "label": "Weekend screen time",
+      "model_importance": 0.20729649649722495,
+      "model_importance_pct": 20.73
+    },
+    {
+      "feature": "app_opens_per_day",
+      "permutation_mean": 0.0014411538541677094,
+      "permutation_std": 0.0007115395736832097,
+      "label": "App opens per day",
+      "model_importance": 0.0170963801345095,
+      "model_importance_pct": 1.71
+    },
+    {
+      "feature": "gaming_hours",
+      "permutation_mean": 0.0014122769909557075,
+      "permutation_std": 0.0011170103107038213,
+      "label": "Gaming",
+      "model_importance": 0.01829955738852864,
+      "model_importance_pct": 1.83
+    },
+    {
+      "feature": "notifications_per_day",
+      "permutation_mean": 0.0005821043484328214,
+      "permutation_std": 0.000882012220558793,
+      "label": "Notifications per day",
+      "model_importance": 0.016887205491968503,
+      "model_importance_pct": 1.69
+    },
+    {
+      "feature": "work_study_hours",
+      "permutation_mean": 0.0005466987625386555,
+      "permutation_std": 0.000822625095322415,
+      "label": "Work / study",
+      "model_importance": 0.018654742601843445,
+      "model_importance_pct": 1.87
+    },
+    {
+      "feature": "sleep_hours",
+      "permutation_mean": 0.000340503503037215,
+      "permutation_std": 0.0013542215079140353,
+      "label": "Sleep",
+      "model_importance": 0.018810670256877802,
+      "model_importance_pct": 1.88
+    },
+    {
+      "feature": "age",
+      "permutation_mean": 0.0003009738733997791,
+      "permutation_std": 0.0007973413991687812,
+      "label": "Age",
+      "model_importance": 0.012270986097716633,
+      "model_importance_pct": 1.23
+    },
+    {
+      "feature": "academic_work_impact",
+      "permutation_mean": 0.00012892416899307202,
+      "permutation_std": 0.0007117280570854515,
+      "label": "Academic / work impact",
+      "model_importance": 0.003906940348701972,
+      "model_importance_pct": 0.39
+    },
+    {
+      "feature": "stress_level",
+      "permutation_mean": -0.00012095951530460836,
+      "permutation_std": 0.0008537784130064245,
+      "label": "Stress level",
+      "model_importance": 0.006207361502221132,
+      "model_importance_pct": 0.62
+    }
+  ],
+  "versions": {
+    "python": "3.14",
+    "scikit_learn": "1.9.1",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3",
+    "joblib": "1.6.0"
+  },
+  "comparison": [
+    {
+      "key": "random_forest_tuned",
+      "model": "Random Forest (Tuned)",
+      "accuracy_train": 1.0,
+      "precision_train": 1.0,
+      "recall_train": 1.0,
+      "f1_train": 1.0,
+      "roc_auc_train": 1.0,
+      "accuracy_test": 0.942,
+      "precision_test": 0.9929221435793731,
+      "recall_test": 0.9246704331450094,
+      "f1_test": 0.9575816674792784,
+      "roc_auc_test": 0.9887080893291713,
+      "cv_accuracy_mean": 0.9353333333333333,
+      "cv_accuracy_std": 0.006984108946585636,
+      "cv_precision_mean": 0.988438324208768,
+      "cv_precision_std": 0.006757428446126786,
+      "cv_recall_mean": 0.9194504261068387,
+      "cv_recall_std": 0.011158378497485105,
+      "cv_f1_mean": 0.9526326559997843,
+      "cv_f1_std": 0.00535406028430605,
+      "cv_roc_auc_mean": 0.9886928249767687,
+      "cv_roc_auc_std": 0.002074944505712919,
+      "fit_status": "Good fit",
+      "fit_explanation": "Training F1 (1.000) and test F1 (0.958) differ by only 0.042; the ROC-AUC gap is 0.011, and 5-fold CV F1 is 0.953 +/- 0.005. Performance is stable across unseen data.",
+      "train_test_f1_gap": 0.04241833252072158,
+      "train_test_auc_gap": 0.011291910670828686,
+      "best_params": {
+        "classifier__max_depth": null,
+        "classifier__max_features": "sqrt",
+        "classifier__min_samples_leaf": 1,
+        "classifier__n_estimators": 300
+      },
+      "tuning_cv_f1": 0.953958551455179,
+      "selection_score": 0.9706627404882765,
+      "is_best": true,
+      "rank": 1
+    },
+    {
+      "key": "random_forest",
+      "model": "Random Forest",
+      "accuracy_train": 1.0,
+      "precision_train": 1.0,
+      "recall_train": 1.0,
+      "f1_train": 1.0,
+      "roc_auc_train": 1.0,
+      "accuracy_test": 0.9426666666666667,
+      "precision_test": 0.9939271255060729,
+      "recall_test": 0.9246704331450094,
+      "f1_test": 0.9580487804878048,
+      "roc_auc_test": 0.9884318379210415,
+      "cv_accuracy_mean": 0.9345000000000001,
+      "cv_accuracy_std": 0.006761820925033605,
+      "cv_precision_mean": 0.9876886688708829,
+      "cv_precision_std": 0.00709997725596382,
+      "cv_recall_mean": 0.9189795607288852,
+      "cv_recall_std": 0.010824462334773657,
+      "cv_f1_mean": 0.9520317369350506,
+      "cv_f1_std": 0.005172357919682533,
+      "cv_roc_auc_mean": 0.9886485216461022,
+      "cv_roc_auc_std": 0.002158605804658668,
+      "fit_status": "Good fit",
+      "fit_explanation": "Training F1 (1.000) and test F1 (0.958) differ by only 0.042; the ROC-AUC gap is 0.012, and 5-fold CV F1 is 0.952 +/- 0.005. Performance is stable across unseen data.",
+      "train_test_f1_gap": 0.04195121951219516,
+      "train_test_auc_gap": 0.0115681620789585,
+      "best_params": NaN,
+      "tuning_cv_f1": NaN,
+      "selection_score": 0.9703401292905764,
+      "is_best": false,
+      "rank": 2
+    },
+    {
+      "key": "gradient_boosting",
+      "model": "Gradient Boosting",
+      "accuracy_train": 0.9708333333333333,
+      "precision_train": 0.9849892780557541,
+      "recall_train": 0.9736222326895903,
+      "f1_train": 0.9792727703422954,
+      "roc_auc_train": 0.9972288627944685,
+      "accuracy_test": 0.9366666666666666,
+      "precision_test": 0.9662487945998072,
+      "recall_test": 0.943502824858757,
+      "f1_test": 0.9547403525488328,
+      "roc_auc_test": 0.989962507201885,
+      "cv_accuracy_mean": 0.9295,
+      "cv_accuracy_std": 0.007933753490274567,
+      "cv_precision_mean": 0.9584003028671872,
+      "cv_precision_std": 0.00911090899461517,
+      "cv_recall_mean": 0.9413552276034087,
+      "cv_recall_std": 0.010312943842055942,
+      "cv_f1_mean": 0.9497361635565262,
+      "cv_f1_std": 0.005765858130675878,
+      "cv_roc_auc_mean": 0.9880829506725828,
+      "cv_roc_auc_std": 0.001650480940009114,
+      "fit_status": "Good fit",
+      "fit_explanation": "Training F1 (0.979) and test F1 (0.955) differ by only 0.025; the ROC-AUC gap is 0.007, and 5-fold CV F1 is 0.950 +/- 0.006. Performance is stable across unseen data.",
+      "train_test_f1_gap": 0.024532417793462602,
+      "train_test_auc_gap": 0.007266355592583595,
+      "best_params": NaN,
+      "tuning_cv_f1": NaN,
+      "selection_score": 0.9689095571145545,
+      "is_best": false,
+      "rank": 3
+    },
+    {
+      "key": "svm",
+      "model": "Support Vector Machine",
+      "accuracy_train": 0.9346666666666666,
+      "precision_train": 0.987108190091001,
+      "recall_train": 0.9196891191709845,
+      "f1_train": 0.9522067788344306,
+      "roc_auc_train": 0.9833853956584532,
+      "accuracy_test": 0.9133333333333333,
+      "precision_test": 0.976482617586912,
+      "recall_test": 0.89924670433145,
+      "f1_test": 0.9362745098039216,
+      "roc_auc_test": 0.9752470139050126,
+      "cv_accuracy_mean": 0.9125,
+      "cv_accuracy_std": 0.0077638764659014115,
+      "cv_precision_mean": 0.9685234564712504,
+      "cv_precision_std": 0.010735089814132726,
+      "cv_recall_mean": 0.9060275756945888,
+      "cv_recall_std": 0.014971438077513131,
+      "cv_f1_mean": 0.9360843016164926,
+      "cv_f1_std": 0.006085122147943574,
+      "cv_roc_auc_mean": 0.9737421682217026,
+      "cv_roc_auc_std": 0.003458765725300172,
+      "fit_status": "Good fit",
+      "fit_explanation": "Training F1 (0.952) and test F1 (0.936) differ by only 0.016; the ROC-AUC gap is 0.008, and 5-fold CV F1 is 0.936 +/- 0.006. Performance is stable across unseen data.",
+      "train_test_f1_gap": 0.01593226903050904,
+      "train_test_auc_gap": 0.008138381753440616,
+      "best_params": NaN,
+      "tuning_cv_f1": NaN,
+      "selection_score": 0.9549132349190976,
+      "is_best": false,
+      "rank": 4
+    },
+    {
+      "key": "knn",
+      "model": "K-Nearest Neighbors",
+      "accuracy_train": 1.0,
+      "precision_train": 1.0,
+      "recall_train": 1.0,
+      "f1_train": 1.0,
+      "roc_auc_train": 1.0,
+      "accuracy_test": 0.904,
+      "precision_test": 0.9120287253141831,
+      "recall_test": 0.9566854990583804,
+      "f1_test": 0.9338235294117647,
+      "roc_auc_test": 0.9643237967477577,
+      "cv_accuracy_mean": 0.9,
+      "cv_accuracy_std": 0.011690451944500148,
+      "cv_precision_mean": 0.9148284999690617,
+      "cv_precision_std": 0.011767965548343643,
+      "cv_recall_mean": 0.9470092149934178,
+      "cv_recall_std": 0.008685747611018913,
+      "cv_f1_mean": 0.9305911646879064,
+      "cv_f1_std": 0.007919101133397319,
+      "cv_roc_auc_mean": 0.9610516156500551,
+      "cv_roc_auc_std": 0.005317474917975097,
+      "fit_status": "Overfitting",
+      "fit_explanation": "The model memorises the training data: training F1 is 0.066 higher than test F1. Its performance on unseen records is therefore less reliable.",
+      "train_test_f1_gap": 0.06617647058823528,
+      "train_test_auc_gap": 0.0356762032522423,
+      "best_params": NaN,
+      "tuning_cv_f1": NaN,
+      "selection_score": 0.9458213901689807,
+      "is_best": false,
+      "rank": 5
+    },
+    {
+      "key": "decision_tree",
+      "model": "Decision Tree",
+      "accuracy_train": 1.0,
+      "precision_train": 1.0,
+      "recall_train": 1.0,
+      "f1_train": 1.0,
+      "roc_auc_train": 1.0,
+      "accuracy_test": 0.9293333333333333,
+      "precision_test": 0.9450651769087524,
+      "recall_test": 0.955743879472693,
+      "f1_test": 0.950374531835206,
+      "roc_auc_test": 0.9105203415628305,
+      "cv_accuracy_mean": 0.9334999999999999,
+      "cv_accuracy_std": 0.007479601890772305,
+      "cv_precision_mean": 0.9525540857719281,
+      "cv_precision_std": 0.00697982717242287,
+      "cv_recall_mean": 0.9536013302847641,
+      "cv_recall_std": 0.010399321372649862,
+      "cv_f1_mean": 0.9530259492095536,
+      "cv_f1_std": 0.005433809641590996,
+      "cv_roc_auc_mean": 0.9192149915567086,
+      "cv_roc_auc_std": 0.008787979529475845,
+      "fit_status": "Overfitting",
+      "fit_explanation": "The model memorises the training data: training ROC-AUC is 0.089 higher than test ROC-AUC. Its performance on unseen records is therefore less reliable.",
+      "train_test_f1_gap": 0.04962546816479396,
+      "train_test_auc_gap": 0.08947965843716954,
+      "best_params": NaN,
+      "tuning_cv_f1": NaN,
+      "selection_score": 0.9361204703831312,
+      "is_best": false,
+      "rank": 6
+    },
+    {
+      "key": "logistic_regression",
+      "model": "Logistic Regression",
+      "accuracy_train": 0.8661666666666666,
+      "precision_train": 0.9456381050996635,
+      "recall_train": 0.8603391427225624,
+      "f1_train": 0.9009742261684548,
+      "roc_auc_train": 0.9532411214310766,
+      "accuracy_test": 0.8753333333333333,
+      "precision_test": 0.9468845760980592,
+      "recall_test": 0.8728813559322034,
+      "f1_test": 0.9083782459578638,
+      "roc_auc_test": 0.9539917791020647,
+      "cv_accuracy_mean": 0.8661666666666668,
+      "cv_accuracy_std": 0.011850925889754137,
+      "cv_precision_mean": 0.9456800154286453,
+      "cv_precision_std": 0.006687741641671379,
+      "cv_recall_mean": 0.860333125476339,
+      "cv_recall_std": 0.016219729641414823,
+      "cv_f1_mean": 0.9009006040090568,
+      "cv_f1_std": 0.00947152006756801,
+      "cv_roc_auc_mean": 0.9524875594771748,
+      "cv_roc_auc_std": 0.00599072393009135,
+      "fit_status": "Good fit",
+      "fit_explanation": "Training F1 (0.901) and test F1 (0.908) differ by only -0.007; the ROC-AUC gap is -0.001, and 5-fold CV F1 is 0.901 +/- 0.009. Performance is stable across unseen data.",
+      "train_test_f1_gap": -0.0074040197894089665,
+      "train_test_auc_gap": -0.0007506576709880308,
+      "best_params": NaN,
+      "tuning_cv_f1": NaN,
+      "selection_score": 0.9266940817431157,
+      "is_best": false,
+      "rank": 7
+    }
+  ]
+}

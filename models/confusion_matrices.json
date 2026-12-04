@@ -1,0 +1,72 @@
+{
+  "Logistic Regression": [
+    [
+      386,
+      52
+    ],
+    [
+      135,
+      927
+    ]
+  ],
+  "Decision Tree": [
+    [
+      379,
+      59
+    ],
+    [
+      47,
+      1015
+    ]
+  ],
+  "Random Forest": [
+    [
+      432,
+      6
+    ],
+    [
+      80,
+      982
+    ]
+  ],
+  "K-Nearest Neighbors": [
+    [
+      340,
+      98
+    ],
+    [
+      46,
+      1016
+    ]
+  ],
+  "Support Vector Machine": [
+    [
+      415,
+      23
+    ],
+    [
+      107,
+      955
+    ]
+  ],
+  "Gradient Boosting": [
+    [
+      403,
+      35
+    ],
+    [
+      60,
+      1002
+    ]
+  ],
+  "Random Forest (Tuned)": [
+    [
+      431,
+      7
+    ],
+    [
+      80,
+      982
+    ]
+  ]
+}

@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.log
+streamlit_test.pid
+.streamlit/secrets.toml
+.DS_Store
+Thumbs.db
